@@ -5,11 +5,25 @@ import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig, fontProviders } from 'astro/config';
 
-const site = process.env.SITE_URL || 'https://example.com';
+function resolveSiteUrl() {
+	const candidates = [
+		process.env.SITE_URL,
+		process.env.VERCEL_PROJECT_PRODUCTION_URL,
+		process.env.CF_PAGES_URL,
+		process.env.URL,
+		process.env.DEPLOY_PRIME_URL,
+		process.env.VERCEL_URL,
+	];
+	const value = candidates.find(Boolean);
+	if (!value) return undefined;
+	return /^https?:\/\//.test(value) ? value : `https://${value}`;
+}
+
+const siteUrl = resolveSiteUrl() ?? 'https://rzfan-blogs.netlify.app';
 
 // https://astro.build/config
 export default defineConfig({
-	site,
+	site: siteUrl,
 	redirects: {
 		'/blog': '/',
 	},

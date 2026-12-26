@@ -27,6 +27,6 @@
 ## SEO constraints
 
 - `src/lib/seo.ts` builds WebSite, Blog, BlogPosting, and BreadcrumbList JSON-LD.
-- Post OG images use the article's `heroImage`, cropped to 1200x630 JPEG via `getImage()` in `BlogPost.astro` (also used in BlogPosting JSON-LD). Posts without `heroImage` fall back to the generated text card at `/og/<id>.png`. `BaseHead.astro` accepts `image`, `imageAlt`, and `imageType` and emits matching `og:image` and `twitter:image` tags.
-- `astro.config.mjs` reads `SITE_URL` with fallback `https://example.com`. Set `SITE_URL` before production builds so canonical URLs, sitemap, robots.txt, RSS, and OG image URLs use the real domain.
+- Post OG images use the article's `heroImage`, cropped to a 1200x630 JPEG at `/og/<id>.jpg` by `src/pages/og/[...slug].jpg.ts` with `sharp` (helpers in `src/lib/og.ts`; also used in BlogPosting JSON-LD). Posts without `heroImage` fall back to the generated text card at `/og/<id>.png` from `src/pages/og/[...slug].png.ts`. `BaseHead.astro` accepts `image`, `imageAlt`, and `imageType` and emits matching `og:image` and `twitter:image` tags.
+- `astro.config.mjs` reads `SITE_URL`, then platform build URLs (`VERCEL_PROJECT_PRODUCTION_URL`, `CF_PAGES_URL`, `URL`, `DEPLOY_PRIME_URL`, `VERCEL_URL`), and falls back to `https://rzfan-blogs.netlify.app`. Set `SITE_URL` on other hosts or when using a custom domain so canonical URLs, sitemap, robots.txt, RSS, and OG image URLs use the real domain.
 - Keep content edits aligned with SEO: one `h1` per page, Indonesian titles/descriptions, and internal links between related posts.

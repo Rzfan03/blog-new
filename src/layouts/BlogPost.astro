@@ -1,5 +1,4 @@
 ---
-import { getImage } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import Figure from '../components/Figure.astro';
 import FormattedDate from '../components/FormattedDate.astro';
@@ -30,20 +29,8 @@ const {
 const canonicalPath = `/blog/${post.id}/`;
 const canonicalURL = new URL(canonicalPath, Astro.site);
 
-let ogImage = `/og/${post.id}.png`;
-let ogImageType = 'image/png';
-if (heroImage) {
-	const socialImage = await getImage({
-		src: heroImage,
-		width: 1200,
-		height: 630,
-		fit: 'cover',
-		format: 'jpeg',
-		quality: 82,
-	});
-	ogImage = socialImage.src;
-	ogImageType = 'image/jpeg';
-}
+const ogImage = heroImage ? `/og/${post.id}.jpg` : `/og/${post.id}.png`;
+const ogImageType = heroImage ? 'image/jpeg' : 'image/png';
 const ogImageURL = absoluteUrl(ogImage, Astro.site);
 const socialImageAlt = heroImage ? (heroImageAlt ?? title) : title;
 
