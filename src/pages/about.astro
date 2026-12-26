@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_TITLE } from '../consts';
+import { websiteSchema } from '../lib/seo';
+import { opticalTitleStyle } from '../lib/optical';
+---
+
+<BaseLayout
+	title={`Tentang | ${SITE_TITLE}`}
+	description="Tentang blog Rzfan03, tempat catatan tentang pikiran, kesehatan mental, teknologi, dan hal-hal sehari-hari."
+	canonicalPath="/about/"
+	jsonLd={[websiteSchema(Astro.site)]}
+	current="about"
+>
+	<article class="pt-16 sm:pt-24">
+		<h1
+			class="text-[2.25rem] leading-[1.05] font-bold tracking-[-0.04em] sm:text-[3rem]"
+			style={opticalTitleStyle('Tentang')}
+			data-reveal
+		>
+			Tentang
+		</h1>
+		<div
+			class="mt-8 max-w-[38rem] space-y-6 text-[1.0625rem] leading-[1.8] sm:text-[1.125rem]"
+			data-reveal
+		>
+			<p>
+				saya adalah sadboy anjay mabar jika di panggil nengok dan tidak panggil nengok juga ya begitu lah saya.
+				#hamaPadi2027
+			</p>
+		</div>
+	</article>
+</BaseLayout>

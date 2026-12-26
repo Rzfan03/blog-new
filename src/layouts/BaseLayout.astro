@@ -1,0 +1,46 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { SITE_LANG } from '../consts';
+
+interface Props {
+	title: string;
+	description?: string;
+	canonicalPath?: string;
+	image?: string;
+	imageAlt?: string;
+	imageType?: string;
+	type?: 'website' | 'article';
+	publishedTime?: Date;
+	modifiedTime?: Date;
+	tags?: string[];
+	noindex?: boolean;
+	jsonLd?: Record<string, unknown>[];
+	current?: 'blog' | 'about';
+}
+
+const { current, ...headProps } = Astro.props;
+---
+
+<!doctype html>
+<html lang={SITE_LANG}>
+	<head>
+		<BaseHead {...headProps} />
+	</head>
+	<body>
+		<a
+			href="#konten"
+			class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:bg-bg focus:px-4 focus:py-2 focus:text-fg"
+			>Lewati ke konten</a
+		>
+		<Header current={current} />
+		<main id="konten" class="mx-auto w-full max-w-[680px] px-5 sm:px-8">
+			<slot />
+		</main>
+		<Footer />
+		<script>
+			import '../scripts/site';
+		</script>
+	</body>
+</html>

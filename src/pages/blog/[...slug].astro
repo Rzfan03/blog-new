@@ -1,0 +1,33 @@
+---
+import { type CollectionEntry, getCollection, render } from 'astro:content';
+import BlogPost from '../../layouts/BlogPost.astro';
+
+export async function getStaticPaths() {
+	const posts = await getCollection('blog');
+	const sortedPosts = [...posts].sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+	return sortedPosts.map((post) => {
+		const related = sortedPosts
+			.filter((candidate) => candidate.id !== post.id)
+			.filter((candidate) => candidate.data.tags.some((tag) => post.data.tags.includes(tag)))
+			.slice(0, 3);
+
+		return {
+			params: { slug: post.id },
+			props: { post, related },
+		};
+	});
+}
+
+type Props = {
+	post: CollectionEntry<'blog'>;
+	related: CollectionEntry<'blog'>[];
+};
+
+const { post, related } = Astro.props;
+const { Content } = await render(post);
+---
+
+<BlogPost post={post} related={related}>
+	<Content />
+</BlogPost>

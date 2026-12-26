@@ -1,0 +1,134 @@
+---
+import { getImage } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import Figure from '../components/Figure.astro';
+import FormattedDate from '../components/FormattedDate.astro';
+import Icon from '../components/Icon.astro';
+import PostList from '../components/PostList.astro';
+import BaseLayout from './BaseLayout.astro';
+import { SITE_TITLE } from '../consts';
+import { absoluteUrl, articleSchema, breadcrumbSchema, websiteSchema } from '../lib/seo';
+import { opticalTitleStyle } from '../lib/optical';
+
+interface Props {
+	post: CollectionEntry<'blog'>;
+	related?: CollectionEntry<'blog'>[];
+}
+
+const { post, related = [] } = Astro.props;
+const {
+	title,
+	seoTitle,
+	description,
+	pubDate,
+	updatedDate,
+	tags,
+	heroImage,
+	heroImageAlt,
+	heroImageCaption,
+} = post.data;
+const canonicalPath = `/blog/${post.id}/`;
+const canonicalURL = new URL(canonicalPath, Astro.site);
+
+let ogImage = `/og/${post.id}.png`;
+let ogImageType = 'image/png';
+if (heroImage) {
+	const socialImage = await getImage({
+		src: heroImage,
+		width: 1200,
+		height: 630,
+		fit: 'cover',
+		format: 'jpeg',
+		quality: 82,
+	});
+	ogImage = socialImage.src;
+	ogImageType = 'image/jpeg';
+}
+const ogImageURL = absoluteUrl(ogImage, Astro.site);
+const socialImageAlt = heroImage ? (heroImageAlt ?? title) : title;
+
+const jsonLd = [
+	websiteSchema(Astro.site),
+	articleSchema({
+		site: Astro.site,
+		url: canonicalURL.href,
+		title,
+		description,
+		pubDate,
+		updatedDate,
+		image: ogImageURL,
+		tags,
+	}),
+	breadcrumbSchema(Astro.site, [
+		{ name: 'Blog', url: new URL('/', Astro.site).href },
+		{ name: title, url: canonicalURL.href },
+	]),
+];
+---
+
+<BaseLayout
+	title={`${seoTitle ?? title} | ${SITE_TITLE}`}
+	description={description}
+	canonicalPath={canonicalPath}
+	image={ogImage}
+	imageAlt={socialImageAlt}
+	imageType={ogImageType}
+	type="article"
+	publishedTime={pubDate}
+	modifiedTime={updatedDate ?? pubDate}
+	tags={tags}
+	jsonLd={jsonLd}
+	current="blog"
+>
+	<article class="pt-14 sm:pt-20">
+		<nav aria-label="Breadcrumb" class="text-[13px] leading-6 text-muted" data-reveal>
+			<a href="/" class="inline-flex min-h-11 items-center gap-2 hover:text-fg">
+				<Icon name="arrow-left" class="text-[11px]" />
+				Blog
+			</a>
+		</nav>
+
+		<header class="mt-2" data-reveal>
+			<h1 class="font-bold text-3xl">{title}</h1>
+			<p class="mt-5 text-[14px] leading-6 text-muted">
+				<FormattedDate date={pubDate} />
+				{
+					updatedDate && (
+						<>
+							<span aria-hidden="true"> · </span>
+							<span>Diperbarui <FormattedDate date={updatedDate} /></span>
+						</>
+					)
+				}
+			</p>
+		</header>
+
+		{
+			heroImage && (
+				<Figure
+					src={heroImage}
+					alt={heroImageAlt ?? title}
+					caption={heroImageCaption}
+					priority
+					square
+					class="mt-8 sm:mt-10"
+				/>
+			)
+		}
+
+		<div class="prose mt-10 sm:mt-12">
+			<slot />
+		</div>
+	</article>
+
+	{
+		related.length > 0 && (
+			<aside class="mt-20" aria-labelledby="baca-juga">
+				<h2 id="baca-juga" class="text-[15px] leading-6 font-bold tracking-[-0.01em]">
+					Baca juga
+				</h2>
+				<PostList posts={related} class="mt-3" />
+			</aside>
+		)
+	}
+</BaseLayout>

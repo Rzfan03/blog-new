@@ -1,0 +1,27 @@
+---
+import { config, icon } from '@fortawesome/fontawesome-svg-core';
+import type { IconDefinition } from '@fortawesome/fontawesome-svg-core';
+import { faArrowLeft, faMoon, faRss, faSun } from '@fortawesome/free-solid-svg-icons';
+
+config.autoAddCss = false;
+
+const icons = {
+	'arrow-left': faArrowLeft,
+	moon: faMoon,
+	rss: faRss,
+	sun: faSun,
+} satisfies Record<string, IconDefinition>;
+
+interface Props {
+	name: keyof typeof icons;
+	class?: string;
+}
+
+const { name, class: className } = Astro.props;
+const rendered = icon(icons[name], {
+	classes: ['fa-icon', ...(className ? [className] : [])],
+});
+const html = rendered.html.join('');
+---
+
+<Fragment set:html={html} />

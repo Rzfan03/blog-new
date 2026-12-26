@@ -1,0 +1,47 @@
+---
+import { SITE_HANDLE } from '../consts';
+import Icon from './Icon.astro';
+
+interface Props {
+	current?: 'blog' | 'about';
+}
+
+const { current } = Astro.props;
+---
+
+<header class="mx-auto w-full max-w-[680px] px-5 pt-8 sm:px-8 sm:pt-12" data-reveal>
+	<nav
+		aria-label="Navigasi utama"
+		class="flex items-center justify-between gap-4 text-[14px] leading-6"
+	>
+		<a
+			href="/"
+			class="inline-flex min-h-11 items-center text-[15px] font-bold tracking-[-0.02em] text-fg"
+		>
+			{SITE_HANDLE}
+		</a>
+		<div class="flex items-center gap-x-4 sm:gap-x-5">
+			<a
+				href="/"
+				class="inline-flex min-h-11 items-center text-muted hover:text-fg focus-visible:text-fg aria-[current=page]:text-fg"
+				aria-current={current === 'blog' ? 'page' : undefined}
+			>Blog</a
+			>
+			<a
+				href="/about/"
+				class="inline-flex min-h-11 items-center text-muted hover:text-fg focus-visible:text-fg aria-[current=page]:text-fg"
+				aria-current={current === 'about' ? 'page' : undefined}
+			>Tentang</a
+			>
+			<button
+				type="button"
+				data-theme-toggle
+				class="inline-flex h-11 w-11 items-center justify-center text-[16px] text-muted hover:text-fg focus-visible:text-fg"
+				aria-label="Ganti tema terang atau gelap"
+			>
+				<Icon name="moon" class="theme-icon theme-icon-moon" />
+				<Icon name="sun" class="theme-icon theme-icon-sun" />
+			</button>
+		</div>
+	</nav>
+</header>

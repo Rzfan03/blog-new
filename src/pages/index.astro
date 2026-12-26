@@ -1,0 +1,37 @@
+---
+import { getCollection } from 'astro:content';
+import PostList from '../components/PostList.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import { blogSchema, websiteSchema } from '../lib/seo';
+import { opticalTitleStyle } from '../lib/optical';
+
+const posts = (await getCollection('blog')).sort(
+	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+
+const jsonLd = [websiteSchema(Astro.site), blogSchema(Astro.site, posts)];
+---
+
+<BaseLayout
+	title={`Blog | ${SITE_TITLE}`}
+	description={SITE_DESCRIPTION}
+	canonicalPath="/"
+	jsonLd={jsonLd}
+	current="blog"
+>
+	<section class="pt-20 sm:pt-28" aria-labelledby="judul-blog">
+		<h1
+			id="judul-blog"
+			class="text-[2.25rem] leading-[1.05] font-bold tracking-[-0.04em] sm:text-[3rem]"
+			style={opticalTitleStyle('Blog')}
+			data-reveal
+		>
+			Blog
+		</h1>
+		<p class="mt-4 max-w-[34rem] text-[15px] leading-relaxed text-muted sm:text-base" data-reveal>
+			Catatan tentang pikiran, kesehatan mental, teknologi, dan hal-hal sehari-hari.
+		</p>
+		<PostList posts={posts} />
+	</section>
+</BaseLayout>

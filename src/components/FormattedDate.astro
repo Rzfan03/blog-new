@@ -1,0 +1,23 @@
+---
+interface Props {
+	date: Date;
+	format?: 'month' | 'long';
+	class?: string;
+}
+
+const { date, format = 'long', class: className } = Astro.props;
+
+const formatted =
+	format === 'month'
+		? new Intl.DateTimeFormat('id-ID', {
+				month: 'short',
+				year: 'numeric',
+				timeZone: 'UTC',
+			}).format(date)
+		: new Intl.DateTimeFormat('id-ID', {
+				dateStyle: 'long',
+				timeZone: 'UTC',
+			}).format(date);
+---
+
+<time datetime={date.toISOString()} class={className}>{formatted}</time>

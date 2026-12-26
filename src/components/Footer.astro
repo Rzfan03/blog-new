@@ -1,0 +1,22 @@
+---
+import { SITE_TITLE } from '../consts';
+import Icon from './Icon.astro';
+
+const year = new Date().getFullYear();
+---
+
+<footer
+	class="mx-auto w-full max-w-[680px] px-5 pt-24 pb-12 text-[13px] leading-6 text-muted sm:px-8"
+>
+	<p class="flex flex-wrap items-center gap-x-2">
+		<span>&copy; {year} {SITE_TITLE}</span>
+		<span aria-hidden="true">·</span>
+		<a
+			href="/rss.xml"
+			class="inline-flex min-h-11 items-center gap-1.5 underline decoration-muted underline-offset-4 hover:text-fg hover:decoration-fg"
+		>
+			<Icon name="rss" class="text-[12px]" />
+			RSS
+		</a>
+	</p>
+</footer>
